@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Burger King – Order flame-grilled burgers, crispy fries, and more for delivery or dine-in near you." />
+    <title>Burger King | Order Online – Delivery & Dine-In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="bk.css" />
+  </head>
+  <body>
+
+    <!-- ===================== LOCATION ALERT MODAL ===================== -->
+    <div id="location-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Choose Order Type">
+      <div class="modal-box">
+        <div class="modal-logo">
+          <img src="logo.png" alt="Burger King" />
+        </div>
+        <h2 class="modal-title">How would you like your order?</h2>
+        <p class="modal-subtitle">Select a mode to continue</p>
+        <div class="modal-options">
+          <button class="modal-option-card" id="modal-delivery-btn" onclick="selectOrderMode('delivery')">
+            <div class="modal-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="32" fill="#5a2d0c" opacity="0.08"/>
+                <path d="M10 36h4l3-12h22l3 8h4a2 2 0 0 1 0 4H10a2 2 0 0 1 0-4Z" fill="#5a2d0c"/>
+                <circle cx="18" cy="44" r="4" fill="#5a2d0c"/>
+                <circle cx="40" cy="44" r="4" fill="#5a2d0c"/>
+                <!-- rider body -->
+                <ellipse cx="32" cy="22" rx="6" ry="7" fill="#5a2d0c"/>
+                <circle cx="32" cy="13" r="4" fill="#5a2d0c"/>
+                <!-- helmet visor -->
+                <path d="M28 13 Q32 9 36 13" stroke="#d4a017" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- arm holding handlebar -->
+                <line x1="26" y1="24" x2="18" y2="30" stroke="#5a2d0c" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="modal-option-label">Delivery</span>
+            <span class="modal-option-sub">Get it at your door</span>
+          </button>
+          <button class="modal-option-card" id="modal-dinein-btn" onclick="selectOrderMode('dinein')">
+            <div class="modal-icon-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="32" fill="#5a2d0c" opacity="0.08"/>
+                <!-- table -->
+                <rect x="14" y="40" width="36" height="4" rx="2" fill="#5a2d0c"/>
+                <rect x="20" y="44" width="4" height="8" rx="2" fill="#5a2d0c"/>
+                <rect x="40" y="44" width="4" height="8" rx="2" fill="#5a2d0c"/>
+                <!-- tray -->
+                <rect x="18" y="32" width="28" height="8" rx="4" fill="#d4a017"/>
+                <!-- burger on tray -->
+                <ellipse cx="32" cy="30" rx="8" ry="3" fill="#5a2d0c"/>
+                <ellipse cx="32" cy="27" rx="7" ry="2.5" fill="#d4a017"/>
+                <ellipse cx="32" cy="24" rx="8" ry="3" fill="#5a2d0c"/>
+                <!-- person -->
+                <circle cx="32" cy="14" r="5" fill="#5a2d0c"/>
+                <path d="M23 26 Q32 20 41 26" stroke="#5a2d0c" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="modal-option-label">Dine In / Take Away</span>
+            <span class="modal-option-sub">Eat at the restaurant</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <header class="navbar" id="navbar">
+      <!-- Left: Logo -->
+      <a class="navbar-logo" href="#" id="nav-logo">
+        <img src="logo.png" alt="Burger King" />
+      </a>
+
+      <!-- Center: Toggle Switch -->
+      <div class="nav-toggle-wrap" id="nav-toggle-wrap">
+        <div class="nav-toggle" id="nav-toggle" role="group" aria-label="Order mode switch">
+          <button class="toggle-btn active" id="toggle-delivery" onclick="setNavMode('delivery')" aria-pressed="true">
+            <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2ZM10 6a2 2 0 0 1 4 0v1h-4V6Zm-2 9a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm5 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0Zm4-6H7V8h10v1Z"/>
+            </svg>
+            Delivery
+          </button>
+          <div class="toggle-slider" id="toggle-slider"></div>
+          <button class="toggle-btn" id="toggle-dinein" onclick="setNavMode('dinein')" aria-pressed="false">
+            <svg class="toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11 2H9C7.9 2 7 2.9 7 4v5c0 1.1.9 2 2 2h1v11h2V11h1c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 8V4h2v6h-2zM17 2v11h2v7h2V2h-4z"/>
+            </svg>
+            Dine In / Take Away
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Nav Links -->
+      <nav class="navbar-links" id="navbar-links">
+        <a href="#locations" class="nav-link" id="nav-nearby">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          <span>Nearby Stores</span>
+        </a>
+        <a href="#deals" class="nav-link" id="nav-deals">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/>
+          </svg>
+          <span>King Deals</span>
+        </a>
+        <a href="login.html" class="nav-link" id="nav-login">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+          <span>Login</span>
+        </a>
+        <button class="nav-link nav-cart" id="nav-cart" onclick="openCart()" aria-label="Open cart">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14h9.73c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.36 5H5.21l-.94-2H1v2h2l3.6 7.59L5.25 15c-.16.28-.25.61-.25.95C5 17.1 5.9 18 7 18h14v-2H7.42a.25.25 0 0 1-.25-.25z"/>
+          </svg>
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <button class="nav-search-btn" id="nav-search-btn" onclick="toggleSearch()" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.47 6.47 0 0 0 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-bar-wrap" id="search-bar-wrap">
+      <div class="search-bar-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="search-bar-icon">
+          <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.47 6.47 0 0 0 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search for burgers, deals, sides…" class="search-input" />
+        <button onclick="toggleSearch()" class="search-close-btn" aria-label="Close search">✕</button>
+      </div>
+    </div>
+
+    <!-- ===================== HERO SLIDER ===================== -->
+    <section class="hero-slider" id="home" aria-label="Featured promotions">
+      <div class="slider-track" id="slider-track">
+        <div class="slide">
+          <img src="pic1.jpg" alt="Whopper – Flame Grilled Perfection" />
+          <div class="slide-overlay">
+            <span class="slide-badge">🔥 Fan Favourite</span>
+            <h1 class="slide-title">Flame-Grilled<br/>Perfection</h1>
+            <p class="slide-desc">Nothing beats the taste of a freshly grilled Whopper.</p>
+            <a href="#menu" class="slide-cta">Order Now</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="pic2.jpg" alt="Burger King Combo Meals" />
+          <div class="slide-overlay">
+            <span class="slide-badge">🍟 Combo Deals</span>
+            <h1 class="slide-title">Better Together.<br/>Bigger Savings.</h1>
+            <p class="slide-desc">Pair your burger with fries and a drink for the ultimate meal.</p>
+            <a href="#deals" class="slide-cta">View Combos</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="pic3.jpg" alt="Crispy Chicken Sandwich" />
+          <div class="slide-overlay">
+            <span class="slide-badge">🐔 New Arrival</span>
+            <h1 class="slide-title">Crispy Chicken<br/>Just Landed</h1>
+            <p class="slide-desc">Crunchy, juicy, and loaded with bold flavors you'll love.</p>
+            <a href="#menu" class="slide-cta">Try It Now</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="pic4.jpg" alt="King Deals Limited Time" />
+          <div class="slide-overlay">
+            <span class="slide-badge">⏰ Limited Time</span>
+            <h1 class="slide-title">King Deals<br/>Won't Last Long</h1>
+            <p class="slide-desc">Grab our exclusive offers before they're gone.</p>
+            <a href="#deals" class="slide-cta">See All Deals</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="pic5.jpg" alt="Burger King Family Meals" />
+          <div class="slide-overlay">
+            <span class="slide-badge">👨‍👩‍👧 Family Feast</span>
+            <h1 class="slide-title">Feed the Whole<br/>Family Tonight</h1>
+            <p class="slide-desc">Big portions, bold flavors, and great prices for everyone.</p>
+            <a href="#menu" class="slide-cta">Order Family Meal</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Controls -->
+      <button class="slider-btn slider-prev" id="slider-prev" onclick="changeSlide(-1)" aria-label="Previous slide">&#8249;</button>
+      <button class="slider-btn slider-next" id="slider-next" onclick="changeSlide(1)" aria-label="Next slide">&#8250;</button>
+      <div class="slider-dots" id="slider-dots">
+        <button class="dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+        <button class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+        <button class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+        <button class="dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
+        <button class="dot" onclick="goToSlide(4)" aria-label="Slide 5"></button>
+      </div>
+    </section>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main>
+
+      <!-- Order Mode Banner -->
+      <div class="mode-banner" id="mode-banner">
+        <div class="mode-banner-inner">
+          <svg class="mode-banner-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" id="mode-banner-icon">
+            <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/>
+          </svg>
+          <span id="mode-banner-text">You're ordering for <strong>Delivery</strong></span>
+          <button class="mode-change-btn" onclick="openModal()">Change</button>
+        </div>
+      </div>
+
+      <!-- ===== MENU SECTION ===== -->
+      <section class="section" id="menu">
+        <div class="section-header">
+          <p class="eyebrow">Popular Picks</p>
+          <h2>Built to Satisfy Every Craving</h2>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card" id="menu-whopper">
+            <div class="menu-card-img-wrap">
+              <img src="pic1.jpg" alt="Whopper" loading="lazy"/>
+              <span class="menu-badge bestseller">Best Seller</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Whopper</h3>
+              <p>Juicy flame-grilled beef stacked with fresh toppings and signature sauce.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹ 199</span>
+                <button class="add-btn" onclick="addToCart(this)" data-name="Whopper" data-price="199">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" id="menu-chicken">
+            <div class="menu-card-img-wrap">
+              <img src="pic3.jpg" alt="Chicken Royale" loading="lazy"/>
+              <span class="menu-badge new">New</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Chicken Royale</h3>
+              <p>Crisp chicken with cool lettuce and melted cheese in a toasted bun.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹ 179</span>
+                <button class="add-btn" onclick="addToCart(this)" data-name="Chicken Royale" data-price="179">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" id="menu-fries">
+            <div class="menu-card-img-wrap">
+              <img src="golden.jpg" alt="Golden Fries" loading="lazy"/>
+            </div>
+            <div class="menu-card-body">
+              <h3>Golden Fries</h3>
+              <p>Hot, crispy fries served fresh from the fryer, every time.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹ 89</span>
+                <button class="add-btn" onclick="addToCart(this)" data-name="Golden Fries" data-price="89">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" id="menu-combo">
+            <div class="menu-card-img-wrap">
+              <img src="pic6.jpg" alt="Combo Meal" loading="lazy"/>
+              <span class="menu-badge hot">🔥 Hot</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Combo Crunch</h3>
+              <p>Burger + fries + soft drink – the perfect combo for any mood.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹ 329</span>
+                <button class="add-btn" onclick="addToCart(this)" data-name="Combo Crunch" data-price="329">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" id="menu-tender">
+            <div class="menu-card-img-wrap">
+              <img src="pic8.jpg" alt="Chicken Tenders" loading="lazy"/>
+            </div>
+            <div class="menu-card-body">
+              <h3>Chicken Tenders</h3>
+              <p>Tender strips of chicken, perfectly seasoned and fried to golden perfection.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹ 149</span>
+                <button class="add-btn" onclick="addToCart(this)" data-name="Chicken Tenders" data-price="149">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" id="menu-shake">
+            <div class="menu-card-img-wrap">
+              <img src="pic10.jpg" alt="Milkshake" loading="lazy"/>
+            </div>
+            <div class="menu-card-body">
+              <h3>Thick Milkshake</h3>
+              <p>Rich and creamy shakes in classic flavours – vanilla, chocolate, and strawberry.</p>
+              <div class="menu-card-footer">
+                <span class="menu-price">₹ 119</span>
+                <button class="add-btn" onclick="addToCart(this)" data-name="Thick Milkshake" data-price="119">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                  Add
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== KING DEALS SECTION ===== -->
+      <section class="section deals-section" id="deals">
+        <div class="section-header">
+          <p class="eyebrow">Exclusive Offers</p>
+          <h2>King Deals You Can't Miss</h2>
+        </div>
+        <div class="deals-grid">
+          <div class="deal-card big-deal" id="deal-main">
+            <img src="pic4.jpg" alt="Mega Deal" />
+            <div class="deal-overlay">
+              <span class="deal-tag">⏰ Limited Time</span>
+              <h3>Weeknight Mega Deal</h3>
+              <p>Two flame-grilled favorites for one unbeatable price.</p>
+              <button class="deal-btn" onclick="addToCart(this)" data-name="Mega Deal" data-price="499">Grab Deal</button>
+            </div>
+          </div>
+          <div class="deals-side">
+            <div class="deal-card small-deal" id="deal-2">
+              <img src="pic2.jpg" alt="Double Whopper Deal" />
+              <div class="deal-overlay">
+                <span class="deal-tag">🍔 Save 30%</span>
+                <h3>Double Whopper</h3>
+                <button class="deal-btn" onclick="addToCart(this)" data-name="Double Whopper Deal" data-price="349">Add</button>
+              </div>
+            </div>
+            <div class="deal-card small-deal" id="deal-3">
+              <img src="pic5.jpg" alt="Family Bundle" />
+              <div class="deal-overlay">
+                <span class="deal-tag">👨‍👩‍👧 Family</span>
+                <h3>Family Bundle</h3>
+                <button class="deal-btn" onclick="addToCart(this)" data-name="Family Bundle" data-price="699">Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- More deals row -->
+        <div class="deals-row" id="deals-row">
+          <div class="deal-pill" id="deal-pill-1">
+            <img src="pic9.jpg" alt="Chicken Value" />
+            <div class="deal-pill-text">
+              <strong>Chicken Value Box</strong>
+              <span>₹ 249 <s>₹ 329</s></span>
+            </div>
+            <button class="add-btn small" onclick="addToCart(this)" data-name="Chicken Value Box" data-price="249">+</button>
+          </div>
+          <div class="deal-pill" id="deal-pill-2">
+            <img src="pic11.jpg" alt="Veg Burger" />
+            <div class="deal-pill-text">
+              <strong>Veg Whopper</strong>
+              <span>₹ 149 <s>₹ 199</s></span>
+            </div>
+            <button class="add-btn small" onclick="addToCart(this)" data-name="Veg Whopper" data-price="149">+</button>
+          </div>
+          <div class="deal-pill" id="deal-pill-3">
+            <img src="pic12.jpg" alt="Ice Cream" />
+            <div class="deal-pill-text">
+              <strong>Soft Serve Combo</strong>
+              <span>₹ 99 <s>₹ 139</s></span>
+            </div>
+            <button class="add-btn small" onclick="addToCart(this)" data-name="Soft Serve Combo" data-price="99">+</button>
+          </div>
+          <div class="deal-pill" id="deal-pill-4">
+            <img src="pic13.jpg" alt="Onion Rings" />
+            <div class="deal-pill-text">
+              <strong>Onion Rings</strong>
+              <span>₹ 79 <s>₹ 109</s></span>
+            </div>
+            <button class="add-btn small" onclick="addToCart(this)" data-name="Onion Rings" data-price="79">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== LOCATIONS SECTION ===== -->
+      <section class="section location-section" id="locations">
+        <div class="location-copy">
+          <p class="eyebrow">Visit Us</p>
+          <h2>Find Your Nearest Burger King</h2>
+          <p>Stop by for a quick bite, family meal, or a late-night favorite. Over 800 restaurants across India.</p>
+          <div class="location-actions">
+            <button class="btn-primary" onclick="openModal()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;vertical-align:middle;margin-right:6px">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              Use My Location
+            </button>
+            <input type="text" class="location-input" id="location-input" placeholder="Or enter city / pin code…" />
+          </div>
+        </div>
+        <div class="map-wrap">
+          <img src="googlemap.jpg" alt="Store locator map" class="map-img" loading="lazy"/>
+          <div class="map-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;color:#d63300">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            800+ Stores Near You
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== APP PROMO ===== -->
+      <section class="app-promo" id="app-promo">
+        <div class="app-promo-text">
+          <p class="eyebrow">BK App</p>
+          <h2>Order Faster.<br/>Earn Rewards.</h2>
+          <p>Download the Burger King app and unlock exclusive deals, track your order in real-time, and earn crowns with every purchase.</p>
+          <div class="app-btns">
+            <a href="#" class="app-store-btn" id="app-ios">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+              </svg>
+              App Store
+            </a>
+            <a href="#" class="app-store-btn" id="app-android">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px">
+                <path d="M17.523 15.341a.96.96 0 0 1-.96-.96V9.619a.96.96 0 0 1 1.92 0v4.762a.96.96 0 0 1-.96.96zM6.477 15.341a.96.96 0 0 1-.96-.96V9.619a.96.96 0 0 1 1.92 0v4.762a.96.96 0 0 1-.96.96zM8.572 17.917a.96.96 0 0 1-.96-.96V7.048a.96.96 0 0 1 1.92 0v9.909a.96.96 0 0 1-.96.96zM15.428 17.917a.96.96 0 0 1-.96-.96V7.048a.96.96 0 0 1 1.92 0v9.909a.96.96 0 0 1-.96.96zM14.666 5.302l.97-1.777a.2.2 0 0 0-.073-.274.2.2 0 0 0-.274.073l-.982 1.8A6.13 6.13 0 0 0 12 4.762c-.806 0-1.572.127-2.307.362l-.982-1.8a.2.2 0 0 0-.274-.073.2.2 0 0 0-.073.274l.97 1.777C7.944 6.215 6.857 7.566 6.667 9.143h10.666c-.19-1.577-1.277-2.928-2.667-3.841z"/>
+              </svg>
+              Google Play
+            </a>
+          </div>
+        </div>
+        <div class="app-promo-img">
+          <img src="pic16.jpg" alt="Burger King App" loading="lazy"/>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Burger King" class="footer-logo" />
+          <p>Flame-grilled since 1953. Have it your way.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4>Order</h4>
+            <a href="#menu">Menu</a>
+            <a href="#deals">King Deals</a>
+            <a href="#locations">Nearby Stores</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Franchise</a>
+          </div>
+          <div class="footer-col">
+            <h4>Help</h4>
+            <a href="#">Contact Us</a>
+            <a href="#">FAQs</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Burger King Corporation. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook" class="social-link" id="social-fb">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="social-link" id="social-ig">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter / X" class="social-link" id="social-tw">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================== CART PANEL ===================== -->
+    <div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+    <aside class="cart-panel" id="cart-panel" aria-label="Shopping Cart">
+      <div class="cart-header">
+        <div class="cart-header-left">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;color:#5a2d0c">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14h9.73c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.36 5H5.21l-.94-2H1v2h2l3.6 7.59L5.25 15c-.16.28-.25.61-.25.95C5 17.1 5.9 18 7 18h14v-2H7.42a.25.25 0 0 1-.25-.25z"/>
+          </svg>
+          <h2>Your Cart</h2>
+        </div>
+        <button class="cart-close-btn" onclick="closeCart()" aria-label="Close cart">✕</button>
+      </div>
+
+      <div class="cart-mode-bar" id="cart-mode-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px">
+          <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/>
+        </svg>
+        <span id="cart-mode-label">Delivery Order</span>
+      </div>
+
+      <!-- Empty state -->
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14h9.73c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.36 5H5.21l-.94-2H1v2h2l3.6 7.59L5.25 15c-.16.28-.25.61-.25.95C5 17.1 5.9 18 7 18h14v-2H7.42a.25.25 0 0 1-.25-.25z"/>
+          </svg>
+        </div>
+        <h3>Your cart is empty</h3>
+        <p>Add items from the menu to get started!</p>
+        <button class="cart-browse-btn" onclick="closeCart()">Browse Menu</button>
+      </div>
+
+      <!-- Cart items list -->
+      <ul class="cart-items-list" id="cart-items-list"></ul>
+
+      <!-- Cart footer -->
+      <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-summary">
+          <div class="cart-summary-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">₹ 0</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>Delivery Fee</span>
+            <span id="cart-delivery-fee">₹ 30</span>
+          </div>
+          <div class="cart-summary-row total-row">
+            <span>Total</span>
+            <span id="cart-total">₹ 30</span>
+          </div>
+        </div>
+        <button class="cart-checkout-btn" onclick="checkout()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+          </svg>
+          Proceed to Checkout
+        </button>
+        <button class="cart-clear-btn" onclick="clearCart()">
+          Clear Cart
+        </button>
+      </div>
+    </aside>
+
+    <script src="bk.js"></script>
+  </body>
+</html>

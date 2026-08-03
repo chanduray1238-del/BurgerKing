@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Login or Register at Burger King – Fast, secure, and delicious." />
+    <title>Login / Register | Burger King</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+      html { font-size: 16px; }
+      body {
+        font-family: 'Inter', Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: stretch;
+        background: #0e0704;
+        overflow-x: hidden;
+      }
+
+      /* ---- LEFT PANEL ---- */
+      .login-left {
+        flex: 1;
+        background: linear-gradient(150deg, #5a2d0c 0%, #3a1706 50%, #1a0a03 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 48px;
+        position: relative;
+        overflow: hidden;
+      }
+      .login-left::before {
+        content: '';
+        position: absolute;
+        top: -120px; left: -120px;
+        width: 400px; height: 400px;
+        background: radial-gradient(circle, rgba(212,160,23,0.18) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: pulseGlow 6s ease-in-out infinite;
+      }
+      .login-left::after {
+        content: '';
+        position: absolute;
+        bottom: -80px; right: -80px;
+        width: 300px; height: 300px;
+        background: radial-gradient(circle, rgba(212,160,23,0.12) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: pulseGlow 6s ease-in-out infinite reverse;
+      }
+      @keyframes pulseGlow {
+        0%, 100% { transform: scale(1); opacity: 0.7; }
+        50%       { transform: scale(1.18); opacity: 1; }
+      }
+      .left-logo {
+        width: 110px; height: 110px;
+        object-fit: contain;
+        margin-bottom: 28px;
+        position: relative; z-index: 1;
+        filter: drop-shadow(0 8px 32px rgba(212,160,23,0.5));
+        animation: logoFloat 6s ease-in-out infinite;
+      }
+      @keyframes logoFloat {
+        0%, 100% { transform: translateY(0); }
+        50%       { transform: translateY(-12px); }
+      }
+      .left-tagline {
+        font-size: clamp(1.8rem, 3vw, 2.8rem);
+        font-weight: 900;
+        color: #fff;
+        text-align: center;
+        line-height: 1.12;
+        position: relative; z-index: 1;
+        margin-bottom: 16px;
+        letter-spacing: -0.02em;
+      }
+      .left-tagline span { color: #d4a017; }
+      .left-sub {
+        font-size: 0.95rem;
+        color: rgba(255,255,255,0.55);
+        text-align: center;
+        line-height: 1.7;
+        position: relative; z-index: 1;
+        max-width: 340px;
+      }
+      /* floating food circles */
+      .food-bubble {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(212,160,23,0.15);
+        animation: bubbleRise 6s linear infinite;
+        z-index: 0;
+      }
+      .food-bubble:nth-child(1) { width: 60px; height: 60px; left: 10%; animation-delay: 0s; }
+      .food-bubble:nth-child(2) { width: 40px; height: 40px; left: 30%; animation-delay: 1.5s; }
+      .food-bubble:nth-child(3) { width: 80px; height: 80px; left: 60%; animation-delay: 3s; }
+      .food-bubble:nth-child(4) { width: 50px; height: 50px; left: 80%; animation-delay: 4.5s; }
+      @keyframes bubbleRise {
+        0%   { bottom: -80px; opacity: 0; }
+        10%  { opacity: 0.4; }
+        90%  { opacity: 0.2; }
+        100% { bottom: 110%; opacity: 0; }
+      }
+
+      /* ---- RIGHT PANEL ---- */
+      .login-right {
+        flex: 1;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 48px;
+      }
+      .form-card {
+        width: 100%;
+        max-width: 440px;
+      }
+      .form-header { margin-bottom: 36px; }
+      .form-header h1 {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #1a1a1a;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+      }
+      .form-header p {
+        color: #9e8e7e;
+        font-size: 0.92rem;
+      }
+      .form-header p a {
+        color: #5a2d0c;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .form-header p a:hover { text-decoration: underline; }
+
+      .form-group {
+        margin-bottom: 20px;
+        position: relative;
+      }
+      .form-label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #5a2d0c;
+        margin-bottom: 8px;
+      }
+      .form-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .input-icon {
+        position: absolute;
+        left: 14px;
+        width: 18px; height: 18px;
+        color: #b0a090;
+        flex-shrink: 0;
+        transition: color 0.3s;
+      }
+      .form-input {
+        width: 100%;
+        padding: 14px 14px 14px 44px;
+        border: 2px solid #ede0d0;
+        border-radius: 14px;
+        font-size: 0.95rem;
+        font-family: 'Inter', sans-serif;
+        color: #1a1a1a;
+        background: #fdfaf7;
+        outline: none;
+        transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+      }
+      .form-input::placeholder { color: #c8b8a8; }
+      .form-input:focus {
+        border-color: #5a2d0c;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(90,45,12,0.1);
+      }
+      .form-input:focus ~ .input-icon,
+      .form-input-wrap:focus-within .input-icon { color: #5a2d0c; }
+      textarea.form-input {
+        resize: none;
+        height: 100px;
+        padding-top: 14px;
+        line-height: 1.5;
+      }
+
+      /* input group row */
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+      .submit-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #5a2d0c 0%, #7a3d1a 100%);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 800;
+        font-family: 'Inter', sans-serif;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        margin-top: 8px;
+        box-shadow: 0 8px 24px rgba(90,45,12,0.3);
+        transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        letter-spacing: 0.02em;
+      }
+      .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 36px rgba(90,45,12,0.42);
+        background: linear-gradient(135deg, #6b3a1f 0%, #8a4d2a 100%);
+      }
+      .submit-btn:active { transform: translateY(0); }
+      .submit-btn svg { width: 20px; height: 20px; }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+        color: #c0b0a0;
+        font-size: 0.82rem;
+      }
+      .divider::before, .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #ede0d0;
+      }
+
+      .back-home {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 22px;
+        font-size: 0.85rem;
+        color: #9e8e7e;
+        text-decoration: none;
+        transition: color 0.25s;
+        font-weight: 500;
+      }
+      .back-home:hover { color: #5a2d0c; }
+      .back-home svg { width: 16px; height: 16px; }
+
+      /* success overlay */
+      .success-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(10,5,2,0.7);
+        backdrop-filter: blur(6px);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+      }
+      .success-overlay.show { display: flex; }
+      .success-box {
+        background: #fff;
+        border-radius: 28px;
+        padding: 52px 44px;
+        text-align: center;
+        max-width: 380px;
+        width: 90%;
+        box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+        animation: scaleIn 0.4s cubic-bezier(0.4,0,0.2,1);
+      }
+      @keyframes scaleIn {
+        from { transform: scale(0.85); opacity: 0; }
+        to   { transform: scale(1);    opacity: 1; }
+      }
+      .success-icon {
+        width: 72px; height: 72px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        margin: 0 auto 20px;
+      }
+      .success-icon svg { width: 36px; height: 36px; color: #fff; }
+      .success-box h2 { font-size: 1.5rem; font-weight: 900; color: #1a1a1a; margin-bottom: 10px; }
+      .success-box p  { color: #9e8e7e; font-size: 0.92rem; margin-bottom: 24px; }
+      .success-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #5a2d0c;
+        color: #fff;
+        padding: 13px 30px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: background 0.25s;
+      }
+      .success-btn:hover { background: #7a3d1a; }
+
+      /* responsive */
+      @media (max-width: 768px) {
+        body { flex-direction: column; }
+        .login-left { padding: 48px 28px 40px; min-height: 260px; }
+        .left-tagline { font-size: 1.6rem; }
+        .login-right { padding: 40px 24px 60px; }
+        .form-row { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 400px) {
+        .login-left { padding: 36px 20px 32px; min-height: 220px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- LEFT DECORATIVE PANEL -->
+    <div class="login-left">
+      <div class="food-bubble"></div>
+      <div class="food-bubble"></div>
+      <div class="food-bubble"></div>
+      <div class="food-bubble"></div>
+      <img src="logo.png" alt="Burger King" class="left-logo" />
+      <h2 class="left-tagline">Have It <span>Your Way.</span><br/>Every Day.</h2>
+      <p class="left-sub">Join millions of BK fans. Earn crowns, unlock exclusive deals, and order faster every time.</p>
+    </div>
+
+    <!-- RIGHT FORM PANEL -->
+    <div class="login-right">
+      <div class="form-card">
+        <div class="form-header">
+          <h1>Create Account</h1>
+          <p>Already have an account? <a href="index.html">Sign in here</a></p>
+        </div>
+
+        <form id="register-form" onsubmit="handleSubmit(event)" novalidate>
+
+          <!-- Name -->
+          <div class="form-group">
+            <label class="form-label" for="full-name">Full Name</label>
+            <div class="form-input-wrap">
+              <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+              <input type="text" id="full-name" class="form-input" placeholder="e.g. Arjun Sharma" required />
+            </div>
+          </div>
+
+          <!-- Mobile + Email row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="mobile">Mobile No.</label>
+              <div class="form-input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C9.61 21 3 14.39 3 6a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                </svg>
+                <input type="tel" id="mobile" class="form-input" placeholder="+91 98765 43210" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <div class="form-input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <input type="email" id="email" class="form-input" placeholder="you@email.com" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="form-group">
+            <label class="form-label" for="address">Delivery Address</label>
+            <div class="form-input-wrap">
+              <svg class="input-icon" style="top:14px;align-self:flex-start;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <textarea id="address" class="form-input" placeholder="Flat / House No., Street, City, Pin Code" required></textarea>
+            </div>
+          </div>
+
+          <!-- Password row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="password">Password</label>
+              <div class="form-input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                </svg>
+                <input type="password" id="password" class="form-input" placeholder="Min 8 characters" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirm-password">Confirm</label>
+              <div class="form-input-wrap">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                </svg>
+                <input type="password" id="confirm-password" class="form-input" placeholder="Re-enter password" required />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+            Create My Account
+          </button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <a href="index.html" class="back-home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          Back to Burger King Home
+        </a>
+      </div>
+    </div>
+
+    <!-- SUCCESS OVERLAY -->
+    <div class="success-overlay" id="success-overlay">
+      <div class="success-box">
+        <div class="success-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+        </div>
+        <h2>Welcome to BK! 🎉</h2>
+        <p id="success-msg">Your account has been created. Get ready to enjoy flame-grilled goodness!</p>
+        <a href="index.html" class="success-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          Start Ordering
+        </a>
+      </div>
+    </div>
+
+    <script>
+      function handleSubmit(e) {
+        e.preventDefault();
+        const name    = document.getElementById('full-name').value.trim();
+        const mobile  = document.getElementById('mobile').value.trim();
+        const email   = document.getElementById('email').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const pw      = document.getElementById('password').value;
+        const cpw     = document.getElementById('confirm-password').value;
+
+        if (!name || !mobile || !email || !address || !pw || !cpw) {
+          shakeForm(); return;
+        }
+        if (pw !== cpw) {
+          document.getElementById('confirm-password').style.borderColor = '#ef4444';
+          document.getElementById('confirm-password').style.boxShadow   = '0 0 0 4px rgba(239,68,68,0.15)';
+          setTimeout(() => {
+            document.getElementById('confirm-password').style.borderColor = '';
+            document.getElementById('confirm-password').style.boxShadow   = '';
+          }, 2000);
+          return;
+        }
+        // Save to localStorage for cart page
+        localStorage.setItem('bk_user', JSON.stringify({ name, mobile, email, address }));
+
+        // Show success
+        const msg = document.getElementById('success-msg');
+        msg.textContent = `Welcome, ${name}! Your account is ready. Time to order! 🍔`;
+        document.getElementById('success-overlay').classList.add('show');
+      }
+
+      function shakeForm() {
+        const form = document.getElementById('register-form');
+        form.style.animation = 'none';
+        void form.offsetWidth;
+        form.style.animation = 'shake 0.5s ease';
+      }
+
+      const shakeCSS = document.createElement('style');
+      shakeCSS.textContent = `
+        @keyframes shake {
+          0%,100%{ transform:translateX(0); }
+          20%{ transform:translateX(-10px); }
+          40%{ transform:translateX(10px); }
+          60%{ transform:translateX(-8px); }
+          80%{ transform:translateX(8px); }
+        }
+      `;
+      document.head.appendChild(shakeCSS);
+    </script>
+  </body>
+</html>
